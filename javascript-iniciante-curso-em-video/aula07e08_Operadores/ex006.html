@@ -1,0 +1,52 @@
+<!-- OPERADORES -->
+
+Relacionais:
+
+5 > 2 -> true
+7 < 4 -> false
+8 >= 8 -> true
+9 <= 7 -> false
+5 == 5 -> true
+4 != 4 -> false
+
+5 == 5 -> true
+5 == '5' -> true (são iguais, mesmo que de tipos diferentes)
+5 === '5' -> false (não são idênticos, ou seja, verifica se são do mesmo valor e do mesmo tipo)
+5 === 5 -> true
+
+Lógicos:
+
+true && false -> false
+true && true -> true
+false || false -> false
+true || false -> true
+
+var a = 5
+var b = 8
+
+a > b && b % 2 == 0 (false)
+    - b % 2 == 0 (true, 8 % 2 tem resto 0)
+    - a > 8 (false, 5 < 8)
+    - && (false, pois todas as condições precisam ser true para retornar true)
+
+a <= b || b / 2 == 2 (true)
+    - b / 2 == 2 (false, 8 / 2 não é igual a 2)
+    - a <= b (true, 5 <= 8)
+    - || (true, pois basta uma condição true para retornar true)
+
+Ternário:
+
+teste ? true : false
+
+ex:
+var media = 5.5
+media >= 7 ? "Aprovado" : "Reprovado" // a média é maior ou igual a 7? Se sim, "Aprovado"; se não, "Reprovado"
+
+resultado: "Reprovado" (5.5 é menor que 7)
+
+var x = 8
+var resultado = x % 2 == 0 ? 5 : 9 // a var resultado recebe 5 ou 9, ou seja, vai depender do x % 2 == 0
+
+    - x % 2 == 0 (true, 8 % 2 tem resto 0)
+    - sendo verdade, executa-se o 5 (primeira condição é verdadeira) e atribui esse valor à var resultado
+    - se x = 9, torna false (não tem resto 0), e entra na segunda condição (false) e traz o 9 como valor, atribuindo-o à var resultado

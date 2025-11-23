@@ -1,0 +1,29 @@
+<!-- OPERADORES -->
+
+Atribuição simples:
+
+var a = 5 + 3 <!-- = '8' -->
+var b = a % 5 <!-- = '3' -->
+var c = 5 * b ** 2 <!-- 1º: b ** 2 -- = '45' -->
+var d = 10 - a / 2 <!-- 1º: a / 2 -- = '6' -->
+var e = 6 * 2 / 2 <!-- 1º: 6 * 2 (esquerda para direita) -- = '2' -->
+var f = b % e + 4 / e <!-- 1º: b % e, 2º: 4 / e -- = '3' -->
+
+Autoatribuição:
+
+var n = 3
+n = n + 4       n += 4
+n = n - 5       n -= 5
+n = n * 4       n *= 4
+n = n / 2       n /= 2
+n = n ** 2      n **= 2
+n = n % 5       n %= 5
+
+Incremento/Decremento:
+
+var x = 5
+x = x + 1       x += 1      x++
+x = x - 1       x -= 1      x--
+
+--> se o incremento/decremento é DEPOIS da variável, o valor atualizado será mostrado primeiro e, depois, ele será alterado
+--> se o incremento/decremento é ANTES da variável, primeiro o valor é alterado e, depois, ele é usado/mostrado
