@@ -233,7 +233,7 @@ Ele transforma os elementos HTML em objetos manipuláveis pelo JavaScript, permi
 * reagir a eventos (cliques, teclas, formulários etc.)
 
 ###🌳 Exemplo simplificado de árvore DOM
-
+````
 window (é a **raiz**)
 │
 ├── location (URL)
@@ -264,6 +264,7 @@ window (é a **raiz**)
             │
             └── footer
                 └── p
+````
 
 ## Objeto Global `window`
 
