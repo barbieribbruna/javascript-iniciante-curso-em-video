@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiros passos com DOM</title>
+    <style>
+        body {
+            background: #c47272;
+            color: white;
+            font: normal 16pt Times;
+        }
+    </style>
+</head>
+
+<body>
+<!--
+    <h1>Iniciando estudos com DOM</h1>
+    <p>Aqui vai o resultado</p>
+    <p>Aprendendo a usar o <strong>DOM</strong> em JavaScript</p>
+    <div id="msg">Clique em mim</div>
+
+    <p id="saida"></p> // elemento para escrever "Hello, world!" 
+    <p id="url"></p> // elemento para mostrar a URL da página 
+    <p id="charset"></p> // elemento para mostrar o charset do documento 
+    <p id="mensagem">Texto inicial</p> // criação do elemento 
+-->
+    <!-- <script>
+        /* Esses exemplos dados em aula estão obsoletos
+        // window.document.write('Hello, world!')
+        // window.document.write(window.document.URL)
+        // window.document.write(window.document.charset)
+        // window.document.write(window.navigator.appName)
+        */
+
+        document.getElementById("saida").textContent = "Hello, world!"; // não armazena o elemento
+
+        document.getElementById("url").textContent = "URL atual: " + window.location.href;
+
+        document.getElementById("charset").textContent = "Charset atual: " + document.characterSet;
+
+        const mensagem = document.getElementById("mensagem"); // armazena o elemento -> getElementById é o método de busca
+
+        mensagem.textContent = "Conteúdo atualizado pelo script."; // textContent altera o texto interno do elemento criado
+
+        var p1 = document.getElementsByTagName('p')[0]
+        p1.style.color = 'blue'
+        document.write('p[0] está escrito assim: '+ p1.innerText)
+        
+
+        var p2 = document.getElementsByTagName('p')[1]
+        document.write('<br/>p[1] está escrito assim: '+ p2.innerText)
+
+        var div = document.getElementById('msg')
+        div.style.background = 'green'
+    </script>     -->
+
+    <!-- ======= UTILIZAÇÃO DO QUERYSELECTOR: MÉTODO MODERNO E FLEXÍVEL -->
+
+    <h1>Iniciando os estudos com DOM</h1>
+    <p>Aqui vai o resultado</p>
+    <p>Aprendendo a usar o <strong>DOM</strong> em JavaScript.</p>
+    <div id="msg">Clique em mim</div>
+
+    <script>
+        // todo 'id' é representado por #
+        // toda 'classe' é representada por .
+        var div = document.querySelector('div#msg')
+        div.style.color = 'blue'
+    </script>
+
+</body>
+</html>

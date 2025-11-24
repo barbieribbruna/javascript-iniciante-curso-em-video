@@ -216,4 +216,167 @@ O formato do operador ternário é:
 - exemplo:
     idade >= 18 ? "Adulto" : "Menor" // se a idade for maior ou igual a 18, retorne "Adulto"; se não, retorne "Menor"
 
+---
 
+## 6. Introdução ao DOM (Document Object Model)
+
+DOM é uma representação da página que o JavaScript usa para modificar tudo que o usuário vê no navegador, organizando a página web e tornando-a interativa. Ele transforma o HTML em objetos que o JS consegue acessar e mudar (ele muda textos, troca estilos, cria ou remove elementos, reage a cliques etc).
+
+* Exemplo de árvore DOM (estrutura)
+
+window (é a **raiz**)
+│
+├── location (URL)
+│
+├── history (histórico de navegação)
+│
+└── document (permite acessar o HTML inteiro)
+    │
+    └── html (é pai de <head> e <body>)
+        │
+        ├── head
+        │   │
+        │   ├── meta
+        │   ├── title
+        │   └── link
+        │
+        └── body (é pai de <header>, <main> e <footer>)
+            │
+            ├── header (é pai de <h1>)
+            │   └── h1
+            │
+            ├── main
+            │   ├── section
+            │   │   ├── h2
+            │   │   └── p
+            │   └── article
+            │       └── p
+            │
+            └── footer
+                └── p
+
+## Objeto Global `window`
+
+~`window` é o **objeto** principal do navegador, a raiz de tudo. Ele contém várias funções e propriedades que permitem controlar a página e o próprio navegador.~
+
+~* `window` = objeto~
+
+~* `window.algumaCoisa()` = função (método dentro do objeto)~
+
+~Exemplo:~
+~`window.alert()`, `window.open()`, `window.setTimeout()` são **funções** que fazem parte do objeto `window`.~
+
+~No JavaScript, quando `window.` é digitado, o navegador mostra uma lista de tudo o que esse objeto oferece: funções, propriedades e outros objetos internos.~
+
+A explicação e os exemplos acima estão obsoletos. A explicação mais moderna sobre o assunto segue abaixo:
+
+**1.** O HTML define os elementos que aparecerão na interface.
+**2.**O navegador converte esse HTML em objetos DOM, que passam a existir dentro do `document`.
+**3.**O JavaScript seleciona esses elementos pelo `document` usando métodos como:
+* `getElementById()`
+* `querySelector()`
+**4.**Depois de selecionado, o elemento pode ser manipulado, por exemplo:
+* modificando seu texto com `textContent`
+* inserindo conteúdo com `innerHTML`
+* alterando estilos via `style`
+* registrando eventos como clique ou teclado
+**5.**O resultado é atualizado dinamicamente na página, sem recarregar o navegador.
+
+>> Exemplo de criação de elemento no HTML:
+    <p id="mensagem"></p>
+* `<p>` é o elemento da página
+* `id="mensagem"` é um identificador único usado pelo JavaScript
+
+>> Exemplo de quando o JavaScript encontra esse elemento:
+    const mensagem = document.getElementById("mensagem");
+* `document` representa toda a página
+* `getElementById` é o método de busca
+* `"mensagem"` é o id do elemento
+* `mensagem` passa a ser uma referência direta ao elemento `<p>` da página
+
+>> Exemplo de quando o script modifica o elemento
+    mensagem.textContent = "Conteúdo atualizado pelo script.";
+* `textContent` altera o texto interno do elemento
+
+## Métodos de Acesso dos Elementos
+
+**Atenção** aos nomes dos métodos: getElement**s**By() faz uma busca múltipla (de coleção) e é preciso usar os colchetes `[]` para localizar um item específico; getElementBy() faz uma busca única e retorna um único elemento
+
+* por **Marca** (Tag Name): busca elementos pela tag HTML e retorna uma coleção contendo todos os elementos com o mesmo nome, não apenas um elemento
+    `document.getElementsByTagName('p')[0]`
+-> dentro dos parênteses é colocado o nome da tag HTML (sem <>), como exemplo: `'p'`, `'div'`, `'h1'`
+-> como retorna uma coleção, o uso dos colchetes `[]` serve para acessar um item específico dessa lista, onde o `[0]` é o primeiro
+
+* por **ID**: seleciona um atributo **id**, que deve ser único na página, e retorna **um único elemento**
+    `document.getElementById('titulo')`
+-> dentro dos parênteses é colocado o valor do atributo `id` de um elemento, exatamente como está no HTML
+-> exemplo: **HTML** -> `<p id="titulo"></p>` **JS** -> `getElementById('titulo')`
+
+* por **Nome** (Name): busca elementos pelo atributo **name**, bastante comum em formulários, e retorna uma coleção contendo todos os elementos com o mesmo nome
+    `document.getElementsByName('email')[0]`
+-> dentro dos parênteses é colocado o valor do atributo `name`, usado principalmente em formulários
+-> exemplo: **HTML** -> `<input name="email">` **JS** -> `getElementsByName('email')`
+
+* por **Classe** (Class Name): seleciona todos os elementos que possuem uma classe específica e o retorno é uma coleção contendo todos esses elementos encontrados da classe específica
+    `document.getElementsByClassName('ativo')`
+-> dentro dos parênteses é colocado exatamente o nome da classe
+-> como retorna uma coleção, o uso dos colchetes `[]` serve para acessar um item específico dessa lista
+-> exemplo: **HTML** -> `<div class="ativo"></div>`
+            **HTML** -> `<p class="ativo"></p>`
+            **JS** -> `document.getElementsByClassName('ativo')`
+
+* por **Seletor** (Query Selector): é usado para selecionar um único elemento da página, usando qualquer seletor CSS; ele recebe uma string, dentro dos parênteses, que é exatamente um seletor do CSS, e retorna o(s) elemento(s) que combina(m) com esse seletor conforme o que foi usado (*vide* abaixo)
+* `querySelector()` → retorna o primeiro elemento encontrado
+* `querySelectorAll()` → retorna todos os elementos que combinam
+-> dentro dos parênteses é colocado o mesmo tipo de seletor usado em CSS, a saber:
+*   * seleção por ID
+    `document.querySelector("#titulo");`
+    
+    * seleção por classe
+        `document.querySelector(".botao");`
+
+    * seleção por tag
+        `document.querySelector("p");`
+
+    * seleção por hierarquia
+        `document.querySelector("section p");`
+
+    * seleção por atributo
+        `document.querySelector("input[type='text']");`
+
+    * seleção por classe dentro de classe
+        `document.querySelector(".card .titulo");`
+
+    * seleção por ID dentro de algo
+    `document.querySelector("header #menu);`
+
+-> exemplo: **HTML** -> `<p class="mensagem">Olá!</p>`
+            **JS** -> `const msg = document.querySelector(".mensagem");`
+                      `msg.textContent = "Texto alterado";`
+
+**Atenção - Como funcionam os seletores**
+* `#` representa um ID: é um identificador único de um elemento e apenas existe uma vez na página (identifica um item específico)
+-> exemplo: `<p id="titulo">Meu título</p>`
+            `<div id="menu"></div>`
+            **como seleciona no JS**: `document.querySelector("#titulo")`
+
+* `.` representa uma classe: pode ser usada por vários elementos ao mesmo tempo e serve, por exemplo, para aplicar o mesmo estilo ou lógica a diversos itens
+-> exemplo: `<p class="destaque">Texto A</p>`
+            `<p class="destaque">Texto B</p>`
+            `<div class="destaque"></div>`
+            **como seleciona no JS**: `document.querySelector(".destaque")`
+
+* Caso queira usar o nome da tag, basta colocar: `document.querySelector("div");`
+
+---
+
+## 7. Eventos DOM (Document Object Model)
+
+São ações ou ocorrências que acontecem na página e que o JavaScript pode capturar e responder. Eles representam situações como:
+
+* o usuário clicar em algo
+* o usuário digitar no teclado
+* o usuário mover o mouse
+* o usuário enviar um formulário
+
+Ou seja, quando um evento acontece, é possível executar uma função para reagir a esse evento (interatividade).
