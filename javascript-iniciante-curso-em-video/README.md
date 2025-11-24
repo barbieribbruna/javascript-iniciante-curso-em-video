@@ -220,9 +220,19 @@ O formato do operador ternário é:
 
 ## 6. Introdução ao DOM (Document Object Model)
 
-DOM é uma representação da página que o JavaScript usa para modificar tudo que o usuário vê no navegador, organizando a página web e tornando-a interativa. Ele transforma o HTML em objetos que o JS consegue acessar e mudar (ele muda textos, troca estilos, cria ou remove elementos, reage a cliques etc).
+DOM é uma representação da página que o JavaScript usa para modificar tudo que o usuário vê no navegador, organizando a página web e tornando-a interativa. Ele transforma o HTML em objetos que o JS consegue acessar e alterar.
 
-* Exemplo de árvore DOM (estrutura)
+Ele transforma os elementos HTML em objetos manipuláveis pelo JavaScript, permitindo:
+
+* alterar textos e atributos
+
+* mudar estilos
+
+* criar ou remover elementos
+
+* reagir a eventos (cliques, teclas, formulários etc.)
+
+###🌳 Exemplo simplificado de árvore DOM
 
 window (é a **raiz**)
 │
@@ -298,7 +308,7 @@ A explicação e os exemplos acima estão obsoletos. A explicação mais moderna
     mensagem.textContent = "Conteúdo atualizado pelo script.";
 * `textContent` altera o texto interno do elemento
 
-## Métodos de Acesso dos Elementos
+### Métodos de Acesso dos Elementos
 
 **Atenção** aos nomes dos métodos: getElement**s**By() faz uma busca múltipla (de coleção) e é preciso usar os colchetes `[]` para localizar um item específico; getElementBy() faz uma busca única e retorna um único elemento
 
@@ -325,7 +335,7 @@ A explicação e os exemplos acima estão obsoletos. A explicação mais moderna
             **HTML** -> `<p class="ativo"></p>`
             **JS** -> `document.getElementsByClassName('ativo')`
 
-* por **Seletor** (Query Selector): é usado para selecionar um único elemento da página, usando qualquer seletor CSS; ele recebe uma string, dentro dos parênteses, que é exatamente um seletor do CSS, e retorna o(s) elemento(s) que combina(m) com esse seletor conforme o que foi usado (*vide* abaixo)
+* por **Seletor CSS** (Query Selector): é usado para selecionar um único elemento da página, usando qualquer seletor CSS; ele recebe uma string, dentro dos parênteses, que é exatamente um seletor do CSS, e retorna o(s) elemento(s) que combina(m) com esse seletor conforme o que foi usado (*vide* abaixo)
 * `querySelector()` → retorna o primeiro elemento encontrado
 * `querySelectorAll()` → retorna todos os elementos que combinam
 -> dentro dos parênteses é colocado o mesmo tipo de seletor usado em CSS, a saber:
@@ -355,28 +365,35 @@ A explicação e os exemplos acima estão obsoletos. A explicação mais moderna
                       `msg.textContent = "Texto alterado";`
 
 **Atenção - Como funcionam os seletores**
-* `#` representa um ID: é um identificador único de um elemento e apenas existe uma vez na página (identifica um item específico)
+* `#id` representa um ID: é um identificador único de um elemento e apenas existe uma vez na página (identifica um item específico)
 -> exemplo: `<p id="titulo">Meu título</p>`
             `<div id="menu"></div>`
             **como seleciona no JS**: `document.querySelector("#titulo")`
 
-* `.` representa uma classe: pode ser usada por vários elementos ao mesmo tempo e serve, por exemplo, para aplicar o mesmo estilo ou lógica a diversos itens
+* `.classe` representa uma classe: pode ser usada por vários elementos ao mesmo tempo e serve, por exemplo, para aplicar o mesmo estilo ou lógica a diversos itens
 -> exemplo: `<p class="destaque">Texto A</p>`
             `<p class="destaque">Texto B</p>`
             `<div class="destaque"></div>`
             **como seleciona no JS**: `document.querySelector(".destaque")`
 
-* Caso queira usar o nome da tag, basta colocar: `document.querySelector("div");`
+* `tag` seleciona por nome de elemento
+-> exemplo: `document.querySelector("div");`
 
 ---
 
 ## 7. Eventos DOM (Document Object Model)
 
-São ações ou ocorrências que acontecem na página e que o JavaScript pode capturar e responder. Eles representam situações como:
+Eventos são ações ou ocorrências que acontecem na página e que o JavaScript pode capturar e responder. Eles representam situações como:
 
-* o usuário clicar em algo
-* o usuário digitar no teclado
-* o usuário mover o mouse
-* o usuário enviar um formulário
+* clique
+* digitação
+* movimento do mouse
+* envio de formulário
 
-Ou seja, quando um evento acontece, é possível executar uma função para reagir a esse evento (interatividade).
+-> exemplo: 
+            `botao.addEventListener("click", () => {
+            console.log("Botão clicado!");
+            });`
+
+
+Eventos são fundamentais para interatividade, pois permitem executar funções quando o usuário age na página.
