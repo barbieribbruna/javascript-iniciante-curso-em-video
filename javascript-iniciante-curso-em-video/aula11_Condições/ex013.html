@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacional ou Estrangeiro</title>
+</head>
+
+<body>
+
+    <h1>Descubra se você é nacional ou estrangeiro</h1>
+    Digite o país onde você vive:
+    <input type="text" id="pais" placeholder="Ex: Brasil">
+    <input type="button" onclick="consultar()" value="Clique aqui e verifique se você é nacional ou estrangeiro">
+
+    <p id="resultado"></p>
+
+    <script>
+
+        function consultar() {
+
+            const paisInput = document.querySelector('#pais');
+
+            const pais = paisInput.value.trim().toLowerCase();
+
+            const resultado = document.querySelector('#resultado');
+
+            if (pais === '') {
+                resultado.innerHTML = 'Por favor, informe um país.';
+            } else if (pais === 'brasil' || pais === 'brazil') {
+                resultado.innerHTML = 'Você é nacional.';
+            } else {
+                resultado.innerHTML = 'Você é estrangeiro.';
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

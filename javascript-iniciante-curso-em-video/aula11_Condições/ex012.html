@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETRAN</title>
+</head>
+
+<body>
+    <h1>Sistema de Multas</h1>
+    Velocidade do carro:
+    <input type="number" name="txtSpeed" id="txtSpeed"> km/h
+    <!-- é permitido digitar apenas números (type="number") | quando o caso, name="txtSpeed" é usado em formulários | o identificador único (id="txtSpeed") permite que o JS encontre esse elemento na página -->
+    <input type="button" onclick="checkSpeed()" value="Clique aqui e verifique a sua velocidade">
+    <!-- quando o usuário clicar no botão, o JS vai rodar a função 'checkSpeed(), que verifica se a velocidade está acima do limite' -->
+    <div id="result"> <!-- é um espaço reservado na página chamada 'result', onde o JS vai escrever o resultado do cálculo -->
+
+    <script>
+
+        function checkSpeed() {
+
+            const speedInput = document.querySelector('#txtSpeed') // pega o elemento do HTML com id #txtSpeed e guarda dentro da var speedInput, que é o campo de entrada onde o usuário digita a velocidade
+            const result = document.querySelector('#result')
+            const speed = Number(speedInput.value)
+            result.innerHTML = `<p>Sua velocidade atual é de <strong>${speed} km/h</strong>.</p>`
+            if (speed > 60) {
+                result.innerHTML += `Você está <strong>MULTADO</strong> por excesso de velocidade.</p>`
+            }
+            result.innerHTML += `<p>Dirija sempre com o cinto de segurança!</p>`
+        }
+        
+    </script>
+
+</body>
+
+</html>

@@ -145,20 +145,20 @@ Guarda valores dentro de variáveis ou atualiza esses valores
 
 **Obs.:** Há, também, **incremento** e **decremento** nas atribuições. É uma forma de simplificar, ainda mais, a atribuição. Incremento e decremento são representados por `++` e `--`, apenas.
 
-    - exemplo: 'n = n - 5' se transforma em 'n -= 5' que se transforma em 'n--'
+**exemplo:** 'n = n - 5' se transforma em 'n -= 5' que se transforma em 'n--'
 
-    *>> DIFERENÇA ENTRE INCREMENTO E DECREMENTO ANTES E DEPOIS DA VARIÁVEL:*
-        a) depois da variável (ex: x++): primeiro usa o valor e depois altera
-            - exemplo:
-            var x = 5
-            console.log(x++) -> mostra 5 (usa primeiro)
-            console.log(x) -> agora mostra o valor de 'x' valendo 6
+DIFERENÇA ENTRE INCREMENTO E DECREMENTO ANTES E DEPOIS DA VARIÁVEL:*
+a) depois da variável (ex: x++): primeiro usa o valor e depois altera
+exemplo:
+`var x = 5`
+`console.log(x++)` -> mostra 5 (usa primeiro)
+`console.log(x)` -> agora mostra o valor de 'x' valendo 6
 
-        b) antes da variável (ex: ++x): primeiro altera e depois usa o valor
-            - exemplo:
-            var x = 5
-            console.log(++x) -> mostra o valor atualizado sendo 6 (altera antes)
-            console.log(x) -> 'x' continua valendo 6 (apenas mostra)
+b) antes da variável (ex: ++x): primeiro altera e depois usa o valor
+exemplo:
+`var x = 5`
+`console.log(++x)` -> mostra o valor atualizado sendo 6 (altera antes)
+`console.log(x)` -> 'x' continua valendo 6 (apenas mostra)
 
 ### 5.3. Operadores Relacionais (Comparação)
 
@@ -188,20 +188,20 @@ Servem para combinar condições
 
 *   **OUTRAS PRECEDÊNCIAS**
 
->> Se em uma mesma expressão houver **operadores aritméticos**, **relacionais** e **lógicos**, a ordem abaixo de precedência deve ser seguida:
+Se em uma mesma expressão houver **operadores aritméticos**, **relacionais** e **lógicos**, a ordem abaixo de precedência deve ser seguida:
     
 * 1º: todos os operadores aritméticos
 * 2º: todos os operadores relacionais
 * 3º: todos os operadores lógicos
 * 4º: operador ternário
 
->> Se em uma mesma expressão houver, além dos casos acima, mais de um operador **lógico**, também é necessário seguir a ordem de precedência abaixo:
+Se em uma mesma expressão houver, além dos casos acima, mais de um operador **lógico**, também é necessário seguir a ordem de precedência abaixo:
     
 * 1º: '!' (NOT/NÃO)
 * 2º: '&&' (AND/E)
 * 3º: '||' (OR/OU)
 
->> Se em uma expressão houver o **operador ternário**, além dos operadores acima, , aquele é o último a ser resolvido
+Se em uma expressão houver o **operador ternário**, além dos operadores acima, , aquele é o último a ser resolvido
 
 ### 5.5. Operador Ternário ('?' e ':')
 
@@ -281,31 +281,31 @@ window (é a **raiz**)
 
 A explicação e os exemplos acima estão obsoletos. A explicação mais moderna sobre o assunto segue abaixo:
 
-**1.** O HTML define os elementos que aparecerão na interface.
-**2.**O navegador converte esse HTML em objetos DOM, que passam a existir dentro do `document`.
-**3.**O JavaScript seleciona esses elementos pelo `document` usando métodos como:
-* `getElementById()`
-* `querySelector()`
-**4.**Depois de selecionado, o elemento pode ser manipulado, por exemplo:
-* modificando seu texto com `textContent`
-* inserindo conteúdo com `innerHTML`
-* alterando estilos via `style`
-* registrando eventos como clique ou teclado
-**5.**O resultado é atualizado dinamicamente na página, sem recarregar o navegador.
+* O HTML define os elementos que aparecerão na interface.
+* O navegador converte esse HTML em objetos DOM, que passam a existir dentro do `document`.
+* O JavaScript seleciona esses elementos pelo `document` usando métodos como:
+    `getElementById()`
+    `querySelector()`
+* Depois de selecionado, o elemento pode ser manipulado, por exemplo:
+    modificando seu texto com `textContent`
+    inserindo conteúdo com `innerHTML`
+    alterando estilos via `style`
+    registrando eventos como clique ou teclado
+* O resultado é atualizado dinamicamente na página, sem recarregar o navegador.
 
->> Exemplo de criação de elemento no HTML:
+Exemplo de criação de elemento no HTML:
     <p id="mensagem"></p>
 * `<p>` é o elemento da página
 * `id="mensagem"` é um identificador único usado pelo JavaScript
 
->> Exemplo de quando o JavaScript encontra esse elemento:
+Exemplo de quando o JavaScript encontra esse elemento:
     const mensagem = document.getElementById("mensagem");
 * `document` representa toda a página
 * `getElementById` é o método de busca
 * `"mensagem"` é o id do elemento
 * `mensagem` passa a ser uma referência direta ao elemento `<p>` da página
 
->> Exemplo de quando o script modifica o elemento
+Exemplo de quando o script modifica o elemento
     mensagem.textContent = "Conteúdo atualizado pelo script.";
 * `textContent` altera o texto interno do elemento
 
@@ -337,32 +337,34 @@ A explicação e os exemplos acima estão obsoletos. A explicação mais moderna
             **JS** -> `document.getElementsByClassName('ativo')`
 
 * por **Seletor CSS** (Query Selector): é usado para selecionar um único elemento da página, usando qualquer seletor CSS; ele recebe uma string, dentro dos parênteses, que é exatamente um seletor do CSS, e retorna o(s) elemento(s) que combina(m) com esse seletor conforme o que foi usado (*vide* abaixo)
-* `querySelector()` → retorna o primeiro elemento encontrado
-* `querySelectorAll()` → retorna todos os elementos que combinam
+    `querySelector()` → retorna o primeiro elemento encontrado
+    `querySelectorAll()` → retorna todos os elementos que combinam
+
 -> dentro dos parênteses é colocado o mesmo tipo de seletor usado em CSS, a saber:
 *   * seleção por ID
     `document.querySelector("#titulo");`
     
     * seleção por classe
-        `document.querySelector(".botao");`
+    `document.querySelector(".botao");`
 
     * seleção por tag
-        `document.querySelector("p");`
+    `document.querySelector("p");`
 
     * seleção por hierarquia
-        `document.querySelector("section p");`
+    `document.querySelector("section p");`
 
     * seleção por atributo
-        `document.querySelector("input[type='text']");`
+    `document.querySelector("input[type='text']");`
 
     * seleção por classe dentro de classe
-        `document.querySelector(".card .titulo");`
+    `document.querySelector(".card .titulo");`
 
     * seleção por ID dentro de algo
     `document.querySelector("header #menu);`
 
--> exemplo: **HTML** -> `<p class="mensagem">Olá!</p>`
-            **JS** -> `const msg = document.querySelector(".mensagem");`
+-> exemplo:
+**HTML** -> `<p class="mensagem">Olá!</p>`
+**JS** -> `const msg = document.querySelector(".mensagem");`
                       `msg.textContent = "Texto alterado";`
 
 **Atenção - Como funcionam os seletores**
@@ -398,3 +400,71 @@ Eventos são ações ou ocorrências que acontecem na página e que o JavaScript
 
 
 Eventos são fundamentais para interatividade, pois permitem executar funções quando o usuário age na página.
+
+---
+
+## 8. Condições
+
+Condições em JavaScript são regras que o código usa para decidir o que fazer.
+
+Elas funcionam como perguntas de "sim" ou "não" e, a depender da resposta, o programa toma um caminho diferente.
+
+**Como funciona**
+
+Escreve-se uma expressão que pode ser `true` ou `false` e, com base nesse resultado, o JavaScript executa um bloco de código específico.
+
+* Exemplo simples:
+````
+let idade = 18;
+
+if (idade >= 18) {
+    console.log("Pode entrar);
+} else {
+    console.log("Não pode entrar");
+}
+````
+* Tradução:
+    - `if` pergunta: "a idade é maior ou igual a 18?"
+    - `true`? executa-se o código dentro do primeiro bloco e exibe "Pode entrar"
+    - `false`? pula para o `else` e exibe "Não pode entrar"
+
+**Para que servem?**
+
+As condições servem para tomar decisões dentro do programa, controlar o fluxo de aplicação e reagir a diferentes situações.
+
+**Tipos mais comuns de condições**
+
+* `if` (se) -> verifica uma condição
+* `if ... else` (se ... senão) -> faz uma coisa se for `true` e outra se for `false`
+* `else if`(caso contrário, se ...) -> permite várias verificações em sequência
+* `switch` (seleção de casos) -> útil quando há muitos casos diferentes
+
+* Exemplo simples:
+````
+if (x > 10) { // se x for maior que 10
+    ...
+} else if (x > 5) { // senão, se x for maior que 5
+    ...
+} else { // senão
+    ...
+}
+
+switch (cor) { // escolha a cor
+    case "vermelho": // caso seja "vermelho"
+        console.log("Pare");
+        break;
+
+    case "amarelo": // caso seja "amarelo"
+        console.log("Atenção");
+        break;
+
+    case "verde": // caso seja "verde"
+        console.log("Siga");
+        break;
+    
+    default: // caso contrário
+        console.log("Cor inválida");
+}
+````
+
+
