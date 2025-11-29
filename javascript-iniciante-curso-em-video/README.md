@@ -467,4 +467,65 @@ switch (cor) { // escolha a cor
 }
 ````
 
+### 8.1. Condições Aninhadas
 
+São estruturas onde um `if` é colocado dentro de outro `if`. Elas são usadas quando uma verificação só faz sentido depois que a outra já foi confirmada.
+
+Exemplo:
+````
+if (idade >= 18) {
+  if (temDocumento) {
+    console.log("Pode entrar");
+  } else {
+    console.log("Precisa apresentar um documento");
+  }
+} else {
+  console.log("Menores de idade não podem entrar");
+}
+````
+
+Esse tipo de lógica permite criar decisões mais detalhadas, organizando regras do mais genérico para o mais específico.
+
+### 8.2. Condções Múltiplas
+
+A condição múltipla é usada quando é necessário testar várias possibilidades (valores fixos) dentro da mesma estrutura de decisão. Em JavaScript, isso é feito com `if`, `else if` e `else`.
+
+Ela permite verificar diferentes cenários de forma organizada, sem precisar aninhar vários `if` dentro de outros.
+
+Exemplo:
+````
+if (nota >= 90) {
+  console.log("A");
+} else if (nota >= 80) {
+  console.log("B");
+} else if (nota >= 70) {
+  console.log("C");
+} else {
+  console.log("Reprovado");
+}
+````
+
+Cada `else if` representa uma nova condição, testada apenas se as anteriores forem falsas. Isso torna o código mais claro e fácil de manter quando há várias possibilidades diferentes.
+
+### 8.2.1. Condções Múltiplas (com switch)
+
+A condição múltipla também pode ser feita com `switch`, uma estrutura usada quando você precisa comparar um mesmo valor contra várias possibilidades, ou seja, quando há comparação de um único valor com várias opções iguais (ex: País === Brasil / EUA / Portugal).
+
+Ela deixa o código mais limpo e organizado quando há muitas opções fixas.
+
+Exemplo:
+````
+switch (cor) {
+  case 'vermelho':
+    console.log('Pare');
+    break;
+  case 'amarelo':
+    console.log('Atenção');
+    break;
+  case 'verde':
+    console.log('Siga');
+    break;
+  default:
+    console.log('Cor inválida');
+}
+````
