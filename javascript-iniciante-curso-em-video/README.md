@@ -599,3 +599,79 @@ Ou seja, o teste acontece APÓS a execução
 } while (i < 5)
 
 ````
+
+## 10. Variáveis Compostas
+
+Variáveis compostas são variáveis que conseguem **armazenar vários valores ao mesmo tempo** dentro de um único identificador. Ao invés de criar várias variáveis separadas (ex: `v1`, `v2`, `v3`...), usamos uma única estrutura que guarda vários elementos organizados.
+
+Array tem vários elementos, onde cada elemento é composto por seu valor e uma chave de identificação.
+
+Um exemplo mais comum é o **array**:
+
+````
+let numeros = [5, 8, 2, 9, 3]       // array de 5 elementos, onde cada elemento tem seu valor e índice
+````
+
+No caso acima, `numeros` é uma variável que possui 5 valores.
+
+### Características
+* Os valores ficam guardados em **posição**, chamada *índice*.
+* Os índices começam no **0**.
+* Podemos **acessar**, **alterar** ou **adicionar** valores facilmente.
+
+Exemplo de acesso:
+
+````
+let numeros = [5, 8, 2, 9, 3]
+
+numeros[0] = 5
+numeros[3] = 9
+````
+
+### Quando usar?
+
+As variáveis compostas devem ser usadas quando for preciso trabalhar com **vários valores relacionados**, como listas de números, nomes, produtos etc.
+
+### Métodos úteis para arrays
+
+* `push()`: adiciona um valor no final.
+
+````
+let numeros = [5, 8, 2]
+
+numeros.push(7)
+
+resultado: let numeros = [5, 8, 2, 7]
+````
+
+* `sort()`: ordena os valores de forma crescente (como strings por padrão).
+
+````
+let numeros = [5, 8, 2, 7]
+
+numeros.sort()
+
+resultado: let numeros = [2, 5, 7, 8]
+````
+
+* `length()`: retorna quantos elementos existem no array.
+
+````
+let numeros = [5, 8, 2, 7]
+
+numeros.length()
+
+resultado: let numeros = 4
+````
+
+* `indexOf()`: indica o índice de um valor dentro do array e, caso não exista valor, o retorno é -1.
+
+````
+let numeros = [5, 8, 2, 7]
+
+numeros.indexOf(7)
+numeros.indexOf(10)
+
+resultado: let numeros = 3             // qual o índice do valor '7' dentro do array? 3
+resultado: let numeros = -1             // qual o índice do valor '10' dentro do array? -1 (não existe)
+````
