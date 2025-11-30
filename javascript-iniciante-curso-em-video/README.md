@@ -675,3 +675,124 @@ numeros.indexOf(10)
 resultado: let numeros = 3             // qual o índice do valor '7' dentro do array? 3
 resultado: let numeros = -1             // qual o índice do valor '10' dentro do array? -1 (não existe)
 ````
+
+## 11. Funções
+
+Funções são blocos criados para executar uma tarefa específica. Elas permitem **reutilizar o código**, organizar melhor o programa e evitar repetição. Ou seja, são **ações** executadas assim que são **chamadas** ou em decorrência de algum **evento**.
+
+### Como funcionam?
+
+Uma função:
+
+* é **declarada** (criada);
+* pode receber **parâmetros** ou não;
+* executa um **conjunto** de instruções;
+* pode **retornar um valor** (opcional); e
+* pode ser chamada **várias vezes**.
+
+Exemplo:
+
+````
+function somar(a, b) {
+    return a + b
+}
+
+let resultado = somar(5, 3)
+console.log(resultado)          // 8
+````
+
+### Por que usar funções?
+
+* Evitam repetir código
+* Melhoram a organização
+* Deixam o programa mais claro
+* Facilitam a manutenção e testes
+
+### Tipos de Funções
+
+#### Funções sem retorno
+
+Uma função pode **não retornar nada**. Nesse caso, ela apenas **executa algo**, como mostrar uma mensagem ou atualizar a tela.
+
+Exemplo:
+
+````
+function saudacao() {
+    console.log('Olá!')
+}
+
+saudacao()                  // executa, mas não retorna valor
+````
+
+Usa-se quando o objetivo for **fazer uma ação**, não gerar um resultado.
+
+#### Funções com parâmetros opcionais
+
+Uma função pode ter parâmetros que não são obrigatórias. Se não forem informados, assumem um **valor padrão**.
+
+Exemplo:
+
+````
+function multiplicar(a, b = 1) {
+    return a * b
+}
+
+multiplicar(5)              // 5   (usa o padrão b = 1)
+multiplicar(5, 3)           // 15
+````
+
+Usa-se quando o objetivo for **evitar erros** por parâmetros faltando.
+
+#### Funções sem parâmetros
+
+Uma função também pode **não receber nenhum valor**.
+
+Exemplo:
+
+````
+function mostrarHora() {
+    console.log(new Date().getHours())
+}
+````
+
+Usa-se quando a **função já sabe o que precisa fazer**.
+
+#### Arrow functions (=>)
+
+Arrow functions são uma forma **mais curta** de escrever funções.
+
+* Forma tradicional
+
+````
+function dobro(n) {
+    return n * 2
+}
+````
+
+* Arrow function
+
+````
+const dobro = n => n * 2
+````
+
+#### Função recursiva
+
+Uma função recursiva é uma função que chama **a si mesma** para resolver um problema menor até chegar a um caso base que encerra a recursão. É útil quando um problema pode ser dividido em subproblemas menores da mesma natureza.
+
+Ou seja, a recursão funciona como uma pilha: cada chamada cria outra até chegar ao caso base; depois os valores retornam em ordem inversa, montando o resultado final.
+
+Exemplo:
+
+````
+function fatorial(n) {
+    if (n == 1) {                                   // caso base
+        return 1
+    } else {                                        // chamada recursiva
+        return n * fatorial(n - 1)
+    }
+}
+````
+
+* Como funciona?
+
+A função se chama repetidamente com valores menores e, quando atinge o **caso base**, para de chamar a si mesma. As chamadas vão retornando em cadeia até formar o resultado final.
