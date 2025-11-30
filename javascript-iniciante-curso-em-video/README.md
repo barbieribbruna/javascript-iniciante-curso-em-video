@@ -486,7 +486,7 @@ if (idade >= 18) {
 
 Esse tipo de lógica permite criar decisões mais detalhadas, organizando regras do mais genérico para o mais específico.
 
-### 8.2. Condções Múltiplas
+### 8.2. Condições Múltiplas
 
 A condição múltipla é usada quando é necessário testar várias possibilidades (valores fixos) dentro da mesma estrutura de decisão. Em JavaScript, isso é feito com `if`, `else if` e `else`.
 
@@ -528,4 +528,74 @@ switch (cor) {
   default:
     console.log('Cor inválida');
 }
+````
+
+## 9. Repetições (Loops)
+
+Repetições (loops) são estruturas que permitem executar um bloco de código várias vezez, de forma automática, enquanto uma condição for verdadeira. Isso deixa o código mais eficiente.
+
+### Tipos Principais
+
+*   `while` (enquanto): avalia uma condição antes de cada repetição e, quando **verdadeira**, executa o bloco enquanto essa condição permanecer verdadeira; do contrário, se for **falsa**, para e o loop é encerrado.
+
+É um tipo de repetição baseado em *condição contínua*, ou seja, ideal para processos que dependem de uma condição que pode mudar dinamicamente (não se sabe quantas vezes haverá repetição). Usa-se quando: a) precisa **esperar** algo acontecer; b) precisa **repetir até que algo deixe de ser verdadeiro**; e c) não quer amarrar a lógica a um contador. 
+
+É uma estrutura de repetição com teste lógico no início.
+
+>> Estrutura:
+>>> while (condição) {
+>>>     // bloco a ser repetido
+>>> }
+
+````
+while (i < 5) {                     // enquanto a condição (i menor que 5) for verdadeira, o bloco será repetido
+    console.log(i)                  // exibe o valor atual de i no console
+    i++                             // incrementa i para evitar loop infinito
+}
+````
+
+* `for` (para): executa o bloco de código enquanto a condição for **verdadeira**, atualizando o contador a cada ciclo.
+
+É um tipo de repetição baseado em *controle explícito de iteração*, ou seja, é ideal para percorrer sequências, coleções, intervalos e contadores (laços com sequência ou contagens bem definidas). Usa-se quando: a) precisa **iterar sobre algo** con controle preciso; b) quer trabalhar com **índices**; e c) quer deixar explícito onde a repetição começa, como avnaça e quando termina. É um loop "*para cada passo, execute isso*".
+
+É uma estrutura de repetição que controla a repetição por meio de três partes: **início**, **condição** e **encerramento**.
+
+>> Estrutura:
+>>> for (inicio; teste; incr) {
+>>>     // bloco a ser repetido
+>>> }
+
+````
+for (let i = 0; i < 5; i++) {     // inicia i em 0 e repete o loop enquanto i for menor que 5, incrementando i a cada volta
+    console.log(i)                // exibe o valor atual de i no console
+}
+````
+
+* `do...while` (faça...enquanto): primeiro executa o bloco de código do `do` sem verificar a condição e, em seguida, o `while` verifica a condição => se for **verdadeira**, o bloco `do` é repetido enquanto a condição for verdadeira; e se for **falsa**, para e o loop é encerrado.
+
+É um tipo de repetição que o bloco deve rodar *pelo menos uma vez*, sendo ideal para ações que precisam ser executadas antes da validação. Usa-se quando: a) a ação precisa acontecer **1 vez antes do teste**; e b) **depende de uma entrada inicial** antes de decidir se continua.
+
+É uma estrutura de repetição com teste lógico no final.
+
+>> Estrutura:
+>>> do {
+>>>     // bloco a ser repetido
+>>> } while (condição)
+
+````
+do {                            // o bloco do `do` é executado primeiro sem verificar a condição (true ou false)
+    console.log(i)              // mostra o valor atual de i no console
+    i++                         // incrementa i para evitar loop infinito
+
+/*
+Depois que executa todo o bloco acima, a condição é verificada (i é menor do que 5?)
+
+- Se sim, volta ao `do` e repete o bloco
+- Se não, para o loop
+
+Ou seja, o teste acontece APÓS a execução
+*/
+
+} while (i < 5)
+
 ````
